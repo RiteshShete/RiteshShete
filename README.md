@@ -28,16 +28,16 @@ I also run [Prismco](https://prismcoagency.framer.website/), a small design agen
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="assets/icon-1.svg" alt="" width="56"><br><b>Product design and strategy</b><br>Framing the problem first, then shaping the product around real user and business outcomes.</td>
-    <td width="50%" valign="top"><img src="assets/icon-2.svg" alt="" width="56"><br><b>UX research and interaction design</b><br>Learning how people actually work, then designing flows that stay out of their way.</td>
+    <td width="50%" valign="top"><img src="assets/icon-1.png" alt="" width="56"><br><b>Product design and strategy</b><br>Framing the problem first, then shaping the product around real user and business outcomes.</td>
+    <td width="50%" valign="top"><img src="assets/icon-2.png" alt="" width="56"><br><b>UX research and interaction design</b><br>Learning how people actually work, then designing flows that stay out of their way.</td>
   </tr>
   <tr>
-    <td valign="top"><img src="assets/icon-3.svg" alt="" width="56"><br><b>Design systems</b><br>Tokens, components and rules that keep a product consistent as it grows.</td>
-    <td valign="top"><img src="assets/icon-4.svg" alt="" width="56"><br><b>Enterprise applications</b><br>Dashboards and operational tools across fintech, automotive, manufacturing, logistics and HRMS.</td>
+    <td valign="top"><img src="assets/icon-3.png" alt="" width="56"><br><b>Design systems</b><br>Tokens, components and rules that keep a product consistent as it grows.</td>
+    <td valign="top"><img src="assets/icon-4.png" alt="" width="56"><br><b>Enterprise applications</b><br>Dashboards and operational tools across fintech, automotive, manufacturing, logistics and HRMS.</td>
   </tr>
   <tr>
-    <td valign="top"><img src="assets/icon-5.svg" alt="" width="56"><br><b>AI-powered experiences</b><br>Exploring how AI can make everyday workflows lighter, from concept to working prototype.</td>
-    <td valign="top"><img src="assets/icon-6.svg" alt="" width="56"><br><b>AI-assisted development</b><br>Turning designs into working software with AI-assisted workflows.</td>
+    <td valign="top"><img src="assets/icon-5.png" alt="" width="56"><br><b>AI-powered experiences</b><br>Exploring how AI can make everyday workflows lighter, from concept to working prototype.</td>
+    <td valign="top"><img src="assets/icon-6.png" alt="" width="56"><br><b>AI-assisted development</b><br>Turning designs into working software with AI-assisted workflows.</td>
   </tr>
 </table>
 

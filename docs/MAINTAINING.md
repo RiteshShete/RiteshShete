@@ -7,9 +7,11 @@ service: pictures are SVG files in `assets/`, and all reading text is Markdown i
 
 ```
 README.md              the profile page (hand-edited)
-assets/                generated SVG pictures: banner, section headers, icons, closing card
+assets/                banner, section headers and closing card (generated SVG) + icon-1..6.png (cropped artwork)
 scripts/
   build-assets.mjs     generates every SVG in assets/
+  art/hero.jpg         artwork behind the banner (embedded into banner.svg)
+  art/closing.jpg      artwork behind the closing card (embedded into closing.svg)
   package.json         dev tools only: opentype.js and two OFL fonts (Hanken Grotesk, JetBrains Mono)
 docs/MAINTAINING.md    this file
 ```
@@ -25,11 +27,18 @@ selectable, readable on a phone and available to screen readers.
 ```bash
 cd scripts
 npm install     # first time only
-npm run build   # rewrites assets/*.svg
+npm run build   # rewrites the SVGs in assets/
 ```
 
 Colour tokens are the `C` object at the top of `scripts/build-assets.mjs`. Only characters in the Latin subset of the
 fonts can be drawn (the generator stops with an error if a glyph is missing).
+
+## Artwork
+
+The banner background, the closing-card background and the six icons come from artwork made outside this repo
+(hero 2400x750, closing 1800x440, icons 168x168 with rounded corners). To change one, replace `scripts/art/hero.jpg` or
+`closing.jpg` and run the build, or replace `assets/icon-N.png` directly. The headline text stays vector, drawn over
+the picture with a dark left-hand gradient so it remains readable.
 
 ## Rules
 
