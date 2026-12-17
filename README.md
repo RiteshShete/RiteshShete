@@ -5,9 +5,8 @@
 <p><b>Senior Product Designer</b> with 5+ years in enterprise, fintech and SaaS products.<br>Mumbai, India. Now designing and shipping working software too.</p>
 
 <p>
-  <a href="https://riteshshete.framer.website/"><b>Portfolio</b></a> &nbsp;/&nbsp;
-  <a href="https://www.linkedin.com/in/riteshshete/"><b>LinkedIn</b></a> &nbsp;/&nbsp;
-  <a href="https://prismcoagency.framer.website/"><b>Prismco</b></a>
+  <a href="https://riteshshete.framer.ai/"><b>Portfolio</b></a> &nbsp;/&nbsp;
+  <a href="https://www.linkedin.com/in/riteshshete/"><b>LinkedIn</b></a>
 </p>
 
 </div>
@@ -83,10 +82,9 @@ I also run [Prismco](https://prismcoagency.framer.website/), a small design agen
 
 <br>
 
-<a href="https://riteshshete.framer.website/"><img src="assets/closing.svg" alt="A product that has to work for real people? Let us talk." width="100%"></a>
+<a href="https://riteshshete.framer.ai/"><img src="assets/closing.svg" alt="A product that has to work for real people? Let us talk." width="100%"></a>
 
 <p align="center">
-  <a href="https://riteshshete.framer.website/"><b>Portfolio</b></a> &nbsp;/&nbsp;
-  <a href="https://www.linkedin.com/in/riteshshete/"><b>LinkedIn</b></a> &nbsp;/&nbsp;
-  <a href="https://prismcoagency.framer.website/"><b>Prismco</b></a>
+  <a href="https://riteshshete.framer.ai/"><b>Portfolio</b></a> &nbsp;/&nbsp;
+  <a href="https://www.linkedin.com/in/riteshshete/"><b>LinkedIn</b></a>
 </p>
