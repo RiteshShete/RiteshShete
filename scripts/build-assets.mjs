@@ -178,139 +178,6 @@ function icons() {
 }
 
 // =====================================================================
-// 4. PROJECT HERO CARDS (title, one line, artwork; the case notes are text in the README)
-// =====================================================================
-function card({ file, aria, eyebrow, title, line, art }) {
-  const W = 1280
-  const H = 440
-  const left = 64
-  const parts = []
-  parts.push('<circle cx="' + (left + 6) + '" cy="82" r="6" fill="' + C.teal + '"/>')
-  parts.push(label(eyebrow, left + 26, 88, { size: 19 }))
-  parts.push(T(HG[700], title, left, 204, 92, { ls: -0.03 }))
-  const lead = P(HG[400], line, left, 268, 31, 540, 44, { fill: C.muted })
-  parts.push(lead.svg)
-  const art_ = art(W, H)
-  const body = '<rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="30" fill="url(#cd)" stroke="' + C.line + '"/><rect x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="30" fill="url(#cg)"/>' + parts.join('') + art_
-  const defs = '<linearGradient id="cd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C.surface + '"/><stop offset="1" stop-color="' + C.bg1 + '"/></linearGradient>' +
-    '<radialGradient id="cg" cx="0.85" cy="0.5" r="0.5"><stop offset="0" stop-color="' + C.violet + '" stop-opacity=".16"/><stop offset="1" stop-color="' + C.violet + '" stop-opacity="0"/></radialGradient>' +
-    '<clipPath id="ph1"><rect width="230" height="500" rx="30"/></clipPath><clipPath id="ph2"><rect width="230" height="500" rx="30"/></clipPath>'
-  write(file, svg(W, H, aria, body, defs))
-}
-
-const b64 = (f) => fs.readFileSync(path.join(here, 'src-images', f)).toString('base64')
-
-const photoPhone = (x, y, file, clip, rot, scale) => '<g transform="translate(' + x + ' ' + y + ') scale(' + scale + ') rotate(' + rot + ' 115 250)">' +
-  '<rect x="-10" y="-10" width="250" height="520" rx="40" fill="' + C.bg0 + '" stroke="' + C.line + '" stroke-width="2"/>' +
-  '<g clip-path="url(#' + clip + ')"><image width="230" height="500" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,' + b64(file) + '"/></g></g>'
-
-// Abstract UI for Sellbook: three small screens drawn in SVG (orders, bill, shop).
-function sellbookArt(W, H) {
-  const px = (w, h, inner) => '<g><rect width="' + w + '" height="' + h + '" rx="26" fill="' + C.bg0 + '" stroke="' + C.line + '" stroke-width="2"/><rect x="8" y="8" width="' + (w - 16) + '" height="' + (h - 16) + '" rx="19" fill="#0E1530"/>' + inner + '</g>'
-  const line = (x, y, w, o = 0.5, c = C.muted) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="7" rx="3.5" fill="' + c + '" fill-opacity="' + o + '"/>'
-  const pill = (x, y, w, c) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="16" rx="8" fill="' + c + '"/>'
-  const ph = 330
-  const pw = 168
-  const cy = (H - ph) / 2
-  let rows = ''
-  for (let i = 0; i < 3; i++) {
-    const ry = 58 + i * 78
-    rows += '<rect x="20" y="' + ry + '" width="' + (pw - 40) + '" height="68" rx="14" fill="' + C.surface2 + '"/><circle cx="42" cy="' + (ry + 22) + '" r="11" fill="' + (i === 1 ? C.violet : C.teal) + '" fill-opacity=".85"/>' + line(60, ry + 15, 50, 0.7, C.text) + line(60, ry + 29, 36) + pill(32, ry + 46, 44, i === 1 ? C.violet : C.teal) + line(86, ry + 51, 30, 0.4)
-  }
-  const orders = px(pw, ph, line(24, 28, 56, 0.9, C.text) + '<circle cx="' + (pw - 32) + '" cy="31" r="10" fill="none" stroke="' + C.muted + '" stroke-opacity=".6"/>' + rows)
-  let seed = 7
-  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff
-  let qr = ''
-  const n = 9
-  const finder = (i, j) => (i < 3 && j < 3) || (i > 5 && j < 3) || (i < 3 && j > 5)
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (!finder(i, j) && rnd() > 0.5) qr += '<rect x="' + i * 9 + '" y="' + j * 9 + '" width="8" height="8" rx="1.5" fill="' + C.bg0 + '"/>'
-  for (const [fx, fy] of [[0, 0], [6, 0], [0, 6]]) qr += '<rect x="' + fx * 9 + '" y="' + fy * 9 + '" width="26" height="26" rx="4" fill="' + C.bg0 + '"/><rect x="' + (fx * 9 + 5) + '" y="' + (fy * 9 + 5) + '" width="16" height="16" rx="2" fill="#fff"/><rect x="' + (fx * 9 + 9) + '" y="' + (fy * 9 + 9) + '" width="8" height="8" rx="1.5" fill="' + C.bg0 + '"/>'
-  const bill = px(pw, ph, '<rect x="20" y="26" width="' + (pw - 40) + '" height="' + (ph - 52) + '" rx="16" fill="' + C.text + '"/>' + line(36, 46, 64, 0.85, C.bg0) + line(36, 62, 40, 0.3, C.bg0) +
-    '<g transform="translate(' + (pw / 2 - 40) + ' 92)"><rect x="-8" y="-8" width="96" height="96" rx="12" fill="#fff"/>' + qr + '</g>' + line(36, 206, 96, 0.3, C.bg0) + line(36, 222, 74, 0.3, C.bg0) +
-    '<rect x="32" y="' + (ph - 74) + '" width="' + (pw - 64) + '" height="30" rx="10" fill="' + C.teal + '"/>' + line(44, ph - 62, 40, 0.9, C.bg0) + line(pw - 84, ph - 62, 30, 0.9, C.bg0))
-  let tiles = ''
-  const tcol = [C.teal, C.violet, C.violet, C.teal]
-  for (let i = 0; i < 4; i++) {
-    const tx = 20 + (i % 2) * 66
-    const ty = 108 + Math.floor(i / 2) * 100
-    tiles += '<rect x="' + tx + '" y="' + ty + '" width="58" height="52" rx="12" fill="' + tcol[i] + '" fill-opacity=".3"/>' + line(tx, ty + 60, 40, 0.6, C.text) + '<rect x="' + tx + '" y="' + (ty + 74) + '" width="44" height="14" rx="7" fill="none" stroke="' + tcol[i] + '" stroke-width="1.5"/>'
-  }
-  const shop = px(pw, ph, line(24, 28, 70, 0.9, C.text) + '<rect x="20" y="48" width="' + (pw - 40) + '" height="44" rx="12" fill="url(#sbg)"/>' + tiles)
-  const ox = W - 64 - (pw * 3 + 36)
-  const place = (g, i, dy) => '<g transform="translate(' + (ox + i * (pw + 18)) + ' ' + (cy + dy) + ')">' + g + '</g>'
-  return '<defs>' + gradTealViolet('sbg') + '</defs>' + place(orders, 0, 22) + place(bill, 1, -22) + place(shop, 2, 22)
-}
-
-function roomsyncArt(W, H) {
-  const k = 0.78
-  const cy = (H - 500 * k) / 2
-  return photoPhone(W - 64 - 230 * k * 2 - 40, cy + 20, 'roomsync-activity.jpg', 'ph1', -3, k) + photoPhone(W - 64 - 230 * k - 6, cy - 12, 'roomsync-shopping.jpg', 'ph2', 3, k)
-}
-
-function projects() {
-  card({
-    file: 'project-sellbook.svg',
-    aria: 'Sellbook: orders, bills, UPI payments and an online shop for small shops in India. Live product.',
-    eyebrow: '01  /  FLAGSHIP  /  LIVE',
-    title: 'Sellbook',
-    line: 'Orders, bills, UPI payments and an online shop for small shops in India.',
-    art: sellbookArt,
-  })
-  card({
-    file: 'project-roomsync.svg',
-    aria: 'RoomSync: a shared-living app for expenses, chores, groceries and announcements.',
-    eyebrow: '02  /  PRODUCT EXPERIMENT',
-    title: 'RoomSync',
-    line: 'A shared-living app for expenses, chores, groceries and announcements.',
-    art: roomsyncArt,
-  })
-}
-
-// =====================================================================
-// 5. ACTIVITY: language bar (picture) + numbers written into README.md (text), from data/activity.json
-// =====================================================================
-function activity() {
-  const d = JSON.parse(fs.readFileSync(path.join(here, 'data', 'activity.json'), 'utf8'))
-  const top = d.languages.filter((l) => l.pct >= 1)
-  const rest = 100 - top.reduce((a, l) => a + l.pct, 0)
-  const langs = rest > 0.05 ? [...top, { name: 'Other', pct: rest }] : top
-  const palette = [C.teal, C.violet, '#6C7CC4', '#4B5A93', '#3A4677', '#2D3862']
-  const W = 900
-  const H = 20
-  let x = 0
-  const rects = langs.map((l, i) => {
-    const w = (l.pct / 100) * W
-    const r = '<rect x="' + x + '" width="' + w + '" height="' + H + '" fill="' + palette[i % palette.length] + '"/>'
-    x += w
-    return r
-  })
-  const alt = 'Language mix across public repositories: ' + langs.map((l) => l.name + ' ' + l.pct.toFixed(l.pct < 10 ? 1 : 0) + '%').join(', ') + '.'
-  write('activity-bar.svg', svg(W, H, alt, '<clipPath id="lb"><rect width="' + W + '" height="' + H + '" rx="10"/></clipPath><g clip-path="url(#lb)">' + rects.join('') + '</g>'))
-
-  // text block inside README.md between the markers
-  const legend = langs.map((l) => l.name + ' ' + l.pct.toFixed(l.pct < 10 ? 1 : 0) + '%').join(' &nbsp;·&nbsp; ')
-  const block = [
-    '<table width="100%">',
-    '  <tr>',
-    '    <td align="center"><h3>' + d.contributionsLastYear + '</h3>contributions<br>last 12 months</td>',
-    '    <td align="center"><h3>' + d.pullRequestsLastYear + '</h3>pull requests<br>last 12 months</td>',
-    '    <td align="center"><h3>' + d.publicRepos + '</h3>public<br>repositories</td>',
-    '  </tr>',
-    '</table>',
-    '',
-    '<img src="assets/activity-bar.svg" alt="' + alt + '" width="100%">',
-    '',
-    '<sub>' + legend + '<br>Numbers from the GitHub API, ' + d.fetchedAt + '.</sub>',
-  ].join('\n')
-  const readmePath = path.join(here, '..', 'README.md')
-  const md = fs.readFileSync(readmePath, 'utf8')
-  const re = /<!-- activity:start -->[\s\S]*?<!-- activity:end -->/
-  if (!re.test(md)) throw new Error('README.md is missing the activity markers')
-  fs.writeFileSync(readmePath, md.replace(re, () => '<!-- activity:start -->\n' + block + '\n<!-- activity:end -->'))
-  console.log('README.md activity block updated')
-}
-
-// =====================================================================
 // 6. CLOSING
 // =====================================================================
 function closing() {
@@ -330,13 +197,9 @@ banner()
 const SECTIONS = [
   ['ABOUT', 'section-about.svg', 'About'],
   ['WHAT I WORK ON', 'section-work-on.svg', 'What I work on'],
-  ['SELECTED WORK', 'section-work.svg', 'Selected work'],
   ['TOOLKIT', 'section-toolkit.svg', 'Toolkit'],
   ['HOW I WORK', 'section-approach.svg', 'How I work'],
-  ['ACTIVITY', 'section-activity.svg', 'GitHub activity'],
 ]
 SECTIONS.forEach(([t, f, a], i) => sectionHeader(i + 1, SECTIONS.length, t, f, a))
 icons()
-projects()
-activity()
 closing()

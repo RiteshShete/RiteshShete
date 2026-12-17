@@ -7,8 +7,7 @@
 <p>
   <a href="https://riteshshete.framer.website/"><b>Portfolio</b></a> &nbsp;/&nbsp;
   <a href="https://www.linkedin.com/in/riteshshete/"><b>LinkedIn</b></a> &nbsp;/&nbsp;
-  <a href="https://prismcoagency.framer.website/"><b>Prismco</b></a> &nbsp;/&nbsp;
-  <a href="https://riteshshete.github.io/sellbook/"><b>Sellbook</b></a>
+  <a href="https://prismcoagency.framer.website/"><b>Prismco</b></a>
 </p>
 
 </div>
@@ -19,9 +18,9 @@
 
 I'm a product designer. For five-plus years I've turned complicated, operational workflows into products people can use without a manual. Most of that work has been enterprise software: dashboards and tools across fintech, automotive, manufacturing, logistics and HRMS.
 
-Lately I've been closing the gap between a design and the thing people actually use. With AI-assisted development I build what I design, which is how [Sellbook](https://github.com/RiteshShete/sellbook) and [RoomSync](https://github.com/RiteshShete/roomsync) exist as working products. Building makes me a sharper designer, because I see the cost of an interaction while I'm still drawing it.
+Lately I've been closing the gap between a design and the thing people actually use. With AI-assisted development I build what I design, so my own products exist as working software. Building makes me a sharper designer, because I see the cost of an interaction while I'm still drawing it.
 
-I also run [Prismco](https://prismcoagency.framer.website/), a small design agency. Right now I'm building Sellbook and exploring AI-powered product concepts.
+I also run [Prismco](https://prismcoagency.framer.website/), a small design agency. Right now I'm building products of my own and exploring AI-powered concepts.
 
 <br>
 
@@ -38,40 +37,9 @@ I also run [Prismco](https://prismcoagency.framer.website/), a small design agen
   </tr>
   <tr>
     <td valign="top"><img src="assets/icon-5.svg" alt="" width="56"><br><b>AI-powered experiences</b><br>Exploring how AI can make everyday workflows lighter, from concept to working prototype.</td>
-    <td valign="top"><img src="assets/icon-6.svg" alt="" width="56"><br><b>AI-assisted development</b><br>Turning designs into working software with AI-assisted workflows. Sellbook and RoomSync are the proof.</td>
+    <td valign="top"><img src="assets/icon-6.svg" alt="" width="56"><br><b>AI-assisted development</b><br>Turning designs into working software with AI-assisted workflows.</td>
   </tr>
 </table>
-
-<br>
-
-<h2><img src="assets/section-work.svg" alt="Selected work" width="100%"></h2>
-
-<a href="https://riteshshete.github.io/sellbook/"><img src="assets/project-sellbook.svg" alt="Sellbook: orders, bills, UPI payments and an online shop for small shops in India." width="100%"></a>
-
-**The opportunity.** Inspired by a real small business that needed one place for orders, preparation, delivery, billing, payments and analytics.<br>
-**My role.** Product design, UX and visual design, then built end to end with an AI-assisted workflow.<br>
-**Built with.** React, TypeScript, Tailwind CSS and Supabase (Postgres, Auth, Storage, Realtime). Every shop is isolated with row-level security, backed by 1,000+ database tests.
-
-[**Open the live app**](https://riteshshete.github.io/sellbook/) &nbsp;/&nbsp; [Source on GitHub](https://github.com/RiteshShete/sellbook)
-
-<br>
-
-<a href="https://github.com/RiteshShete/roomsync"><img src="assets/project-roomsync.svg" alt="RoomSync: a shared-living app for expenses, chores, groceries and announcements." width="100%"></a>
-
-**The opportunity.** Households need one calm place for shared expenses, chores, groceries, announcements and moving out.<br>
-**My role.** Designed the screens, then built the app. Its plain-language promise: it never claims to move money, send push notifications or use AI.<br>
-**Built with.** React, TypeScript, Tailwind CSS, TanStack Query, Zod and Supabase.
-
-[**Source on GitHub**](https://github.com/RiteshShete/roomsync)
-
-<br>
-
-**Also in my repositories**
-
-- [**JobCO**](https://riteshshete.github.io/jobco/): a personal job-search board. Applications move from wishlist to offer, each job gets an AI-written application kit, and a people panel helps with referrals. It runs on your own computer, so your data stays with you. [Source](https://github.com/RiteshShete/jobco).
-- [**Prismco service proposal**](https://github.com/RiteshShete/PrismCo-proposal): a proposal page for the agency's branding, web design and UI/UX services.
-
-Client work is confidential, so it isn't shown here. The [portfolio](https://riteshshete.framer.website/) has what I can share.
 
 <br>
 
@@ -112,24 +80,6 @@ Client work is confidential, so it isn't shown here. The [portfolio](https://rit
     <td><b>Treat implementation as part of the experience.</b><br>Speed, empty states and error messages are design too.</td>
   </tr>
 </table>
-
-<br>
-
-<h2><img src="assets/section-activity.svg" alt="GitHub activity" width="100%"></h2>
-
-<!-- activity:start -->
-<table width="100%">
-  <tr>
-    <td align="center"><h3>333</h3>contributions<br>last 12 months</td>
-    <td align="center"><h3>61</h3>pull requests<br>last 12 months</td>
-    <td align="center"><h3>9</h3>public<br>repositories</td>
-  </tr>
-</table>
-
-<img src="assets/activity-bar.svg" alt="Language mix across public repositories: TypeScript 69%, PLpgSQL 26%, HTML 2.4%, JavaScript 2.4%, Other 0.9%." width="100%">
-
-<sub>TypeScript 69% &nbsp;·&nbsp; PLpgSQL 26% &nbsp;·&nbsp; HTML 2.4% &nbsp;·&nbsp; JavaScript 2.4% &nbsp;·&nbsp; Other 0.9%<br>Numbers from the GitHub API, 2026-12-17.</sub>
-<!-- activity:end -->
 
 <br>
 
